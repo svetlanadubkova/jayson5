@@ -7,12 +7,14 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    line-height: 1.6;
+    line-height: 1.8;
     color: #1a1a1a;
-    background-color: #fff;
-    font-size: 16px;
-    font-weight: 300;
-    letter-spacing: 0.01em;
+    background-color: #fefefe;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 /* Typography */
@@ -24,21 +26,26 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-    font-size: 3.5rem;
-    line-height: 1.1;
+    font-size: 3.8rem;
+    line-height: 1.05;
     font-weight: 100;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.025em;
     margin-bottom: 2rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #111;
+    text-rendering: optimizeLegibility;
 }
 
 h2 {
     font-size: 1.1rem;
     line-height: 1.3;
-    margin-bottom: 2rem;
-    font-weight: 400;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: #333;
+    letter-spacing: 0.18em;
+    color: #111;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-rendering: optimizeLegibility;
 }
 
 h3 {
@@ -50,9 +57,12 @@ h3 {
 
 p {
     margin-bottom: 1.8rem;
-    max-width: 68ch;
-    line-height: 1.7;
-    font-weight: 300;
+    max-width: 72ch;
+    line-height: 1.65;
+    font-weight: 350;
+    font-size: 1.05rem;
+    color: #2a2a2a;
+    text-rendering: optimizeLegibility;
 }
 
 a {
@@ -69,13 +79,15 @@ a:hover {
 
 /* Header and Navigation */
 header {
-    border-bottom: 1px solid #f0f0f0;
-    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(240, 240, 240, 0.6);
+    padding: 3rem 0;
     position: sticky;
     top: 0;
-    background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
+    background-color: rgba(254, 254, 254, 0.92);
+    backdrop-filter: blur(25px) saturate(180%);
     z-index: 100;
+    animation: fadeInUp 0.6s ease 0s both;
+    transition: all 0.3s ease;
 }
 
 .nav-container {
@@ -89,10 +101,17 @@ header {
 
 .logo {
     font-size: 1.1rem;
-    font-weight: 200;
+    font-weight: 300;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: #1a1a1a;
+    color: #111;
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    color: #dc2626;
+    transform: translateY(-1px);
+    text-shadow: 0 2px 4px rgba(220, 38, 38, 0.1);
 }
 
 .nav-menu {
@@ -106,9 +125,9 @@ header {
     text-transform: uppercase;
     letter-spacing: 0.12em;
     border-bottom: 1px solid transparent;
-    padding-bottom: 4px;
-    transition: all 0.3s ease;
-    font-weight: 300;
+    padding: 6px 0;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-weight: 400;
     position: relative;
     top: 0;
 }
@@ -116,47 +135,58 @@ header {
 .nav-menu a:hover {
     border-bottom-color: #dc2626;
     color: #dc2626;
-    top: -5px;
+    top: -3px;
+    text-shadow: 0 1px 3px rgba(220, 38, 38, 0.2);
 }
 
 /* Main content */
 main {
-    max-width: 1600px;
+    max-width: 1500px;
     margin: 0 auto;
-    padding: 0 2rem;
+    padding: 0 3rem;
 }
 
 /* Hero section */
 .hero {
-    padding: 6rem 0 1rem;
+    padding: 3rem 0 1rem;
 }
 
 .hero-content {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 6rem;
-    align-items: start;
+    grid-template-columns: 1fr 1.8fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .hero-image img {
     width: 100%;
-    max-width: 300px;
+    max-width: 320px;
     height: auto;
-    border-radius: 2px;
+    border-radius: 4px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .photo-credit {
     font-size: 0.75rem;
-    color: #999;
-    margin-top: 0.8rem;
+    color: #888;
+    margin-top: 1rem;
     font-style: italic;
-    letter-spacing: 0.05em;
-    font-weight: 300;
+    letter-spacing: 0.08em;
+    font-weight: 350;
+    animation: fadeIn 1s ease 0.8s both;
+    text-transform: uppercase;
 }
 
 .hero-text h1 {
     margin-bottom: 1.5rem;
     font-weight: normal;
+    animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-text p {
+    animation: fadeInUp 0.8s ease 0.6s both;
 }
 
 /* Content sections */
@@ -179,17 +209,19 @@ main {
     position: absolute;
     bottom: -1px;
     left: 0;
-    width: 60px;
+    width: 80px;
     height: 2px;
-    background-color: #dc2626;
+    background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%);
+    border-radius: 1px;
 }
 
 /* Book pages */
 .book-hero {
-    padding: 5rem 0; /* More padding to push content lower */
-    border-bottom: none; /* Remove full-width border */
-    margin-bottom: 8rem; /* Much more space for image */
+    padding: 6rem 0;
+    border-bottom: none;
+    margin-bottom: 8rem;
     position: relative;
+    background: linear-gradient(135deg, #fff 0%, rgba(248, 248, 248, 0.4) 100%);
 }
 
 /* Book cover image */
@@ -199,17 +231,17 @@ main {
 }
 
 .book-cover img {
-    max-width: 300px;
+    max-width: 320px;
     width: 100%;
     height: auto;
-    border-radius: 2px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12), 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .book-cover img:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 8px 25px rgba(220, 38, 38, 0.1);
 }
 
 .book-hero::after {
@@ -223,12 +255,14 @@ main {
 }
 
 .book-title {
-    font-size: 2.2rem;
+    font-size: 3.2rem;
     font-weight: 200;
     margin-bottom: 1rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: #2a2a2a;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: #111;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-rendering: optimizeLegibility;
 }
 
 .book-subtitle {
@@ -284,16 +318,19 @@ main {
 
 .writing-page .interview-publication {
     margin: 0;
-    font-size: 0.9rem;
-    color: #666;
-    font-style: italic;
-    font-weight: 300;
+    font-size: 0.85rem;
+    color: #dc2626;
+    font-style: normal;
+    font-weight: 600;
     display: inline;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
 }
 
 .writing-page .interview-publication::before {
     content: " — ";
-    color: #999;
+    color: #dc2626;
+    font-weight: 700;
 }
 
 /* Purchase buttons styling */
@@ -332,20 +369,27 @@ main {
 
 .praise-quote {
     font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 0.5rem;
-    font-style: normal;
-    font-weight: 300;
-    color: #1a1a1a;
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+    font-style: italic;
+    font-weight: 400;
+    color: #2a2a2a;
+    font-family: 'Georgia', serif;
+    border-left: 2px solid rgba(220, 38, 38, 0.8);
+    padding-left: 1.2rem;
+    margin-left: 0;
+    position: relative;
+    max-width: 90ch;
 }
 
 .praise-attribution {
-    font-weight: 300;
-    font-size: 0.9rem;
-    text-transform: none;
-    letter-spacing: normal;
-    color: #666;
-    font-style: italic;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #dc2626;
+    font-style: normal;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .interview-title {
@@ -357,18 +401,20 @@ main {
 }
 
 .interview-publication {
-    color: #666;
-    font-size: 0.9rem;
-    font-weight: 300;
-    text-transform: none;
-    letter-spacing: normal;
-    font-style: italic;
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-style: normal;
     display: inline;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 .interview-publication::before {
     content: " — ";
-    color: #999;
+    color: #dc2626;
+    font-weight: 700;
 }
 
 /* Contact form */
@@ -395,8 +441,8 @@ body:has(.editing-layout) main {
 
 .editing-layout {
     display: grid;
-    grid-template-columns: 1fr 400px;
-    gap: 4rem;
+    grid-template-columns: 1fr 350px;
+    gap: 5rem;
     align-items: start;
     margin-top: 2rem;
 }
@@ -416,7 +462,7 @@ body:has(.editing-layout) main {
 .editing-form-sidebar .editing-portrait {
     position: absolute;
     top: -25rem; /* Higher positioning */
-    left: 2rem;
+    left: 1rem;
     right: 0;
 }
 
@@ -543,8 +589,8 @@ body:has(.editing-layout) main {
 /* Footer */
 footer {
     border-top: 1px solid #f0f0f0;
-    padding: 4rem 0;
-    margin-top: 2rem;
+    padding: 2rem 0;
+    margin-top: 1rem;
     text-align: center;
     color: #666;
 }
@@ -578,7 +624,8 @@ footer {
     background-color: #dc2626;
     color: #fff;
     border-color: #dc2626;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
 }
 
 /* Email link styling */
@@ -594,12 +641,14 @@ footer {
 /* Modern enhancements */
 .hero-image img {
     transition: transform 0.3s ease;
-    filter: grayscale(20%);
+    filter: grayscale(15%);
+    animation: fadeInUp 0.8s ease 0.2s both;
 }
 
 .hero-image img:hover {
-    transform: scale(1.02);
+    transform: scale(1.02) translateY(-4px);
     filter: grayscale(0%);
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.15), 0 12px 32px rgba(0, 0, 0, 0.1);
 }
 
 .praise-item, .interview-item {
@@ -614,7 +663,15 @@ footer {
     border: none;
 }
 
-/* Subtle scroll animations */
+/* Premium hover effects */
+.praise-item:hover, .interview-item:hover {
+    transform: translateX(6px);
+    border-bottom-color: rgba(220, 38, 38, 0.4);
+    background: linear-gradient(90deg, rgba(220, 38, 38, 0.01) 0%, transparent 60%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Welcome and scroll animations */
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -623,6 +680,15 @@ footer {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }
 
