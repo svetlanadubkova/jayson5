@@ -79,7 +79,7 @@ header {
 }
 
 .nav-container {
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 0 auto;
     padding: 0 2rem;
     display: flex;
@@ -121,7 +121,7 @@ header {
 
 /* Main content */
 main {
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 0 auto;
     padding: 0 2rem;
 }
@@ -389,6 +389,10 @@ main {
 }
 
 /* Editing page layout */
+body:has(.editing-layout) main {
+    max-width: 1200px;
+}
+
 .editing-layout {
     display: grid;
     grid-template-columns: 1fr 400px;
@@ -546,7 +550,7 @@ footer {
 }
 
 .footer-content {
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 0 auto;
     padding: 0 2rem;
 }
